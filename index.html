@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ናቲ ኢንቨስትመንት</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06241d;--card:#0d3a2e;--line:#1f5b48;--gold:#f2c14e;--text:#f4f7f2;--mute:#a9c4b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Ethiopic',sans-serif;color:var(--text);min-height:100vh;
+ background:radial-gradient(circle at 85% 0,#1c6b4f 0,transparent 45%),radial-gradient(circle at 0 100%,#4a3b0f 0,transparent 40%),var(--bg);background-attachment:fixed}
+main{max-width:440px;margin:auto;padding:24px 18px 110px}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.demo{text-align:center;font-size:.75rem;color:var(--mute);margin-bottom:24px}
+h2{margin-bottom:6px}p{color:var(--mute);line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+label{display:block;margin:12px 0 6px;font-size:.9rem}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#082c23;color:var(--text);font:inherit}
+.phone{display:flex;gap:8px;align-items:center}.phone b{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.main-btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:var(--gold);color:#231a00;font-weight:800}
+.plan{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;color:var(--text)}
+.plan strong{font-size:1.6rem;color:var(--gold)}
+.plan[aria-pressed=true]{border:2px solid var(--gold);background:#14493a}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#041a15;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:14px 4px;border:0;background:none;color:var(--mute);font-size:.85rem}
+nav button.on{color:var(--gold);font-weight:800}
+.err{color:#ffb4a8;font-size:.85rem;margin-top:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <div class="logo">
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#f2c14e"/><path d="M13 31V13l18 18V13" fill="none" stroke="#06241d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  ናቲ ኢንቨስትመንት
+ </div>
+ <div class="demo">የሙከራ ስሪት፤ ገንዘብ አይቀበልም</div>
+
+ <section id="login" class="card">
+  <h2>እንኳን ደህና መጡ</h2>
+  <p>በኢትዮጵያ ስልክ ቁጥርዎ ይግቡ።</p>
+  <label for="ph">ስልክ ቁጥር</label>
+  <div class="phone"><b>+251</b><input id="ph" type="tel" inputmode="numeric" maxlength="10" placeholder="9XXXXXXXX"></div>
+  <div id="err" class="err" role="alert"></div>
+  <button class="main-btn" onclick="login()">ግባ</button>
+ </section>
+
+ <section id="profile" hidden>
+  <h2>የግል መረጃ</h2>
+  <div class="card">
+   <p>ስልክ፦ <span id="myPhone"></span></p>
+   <label for="nm">ሙሉ ስም</label><input id="nm">
+   <label for="city">ከተማ</label><input id="city">
+   <button class="main-btn" onclick="save()">አስቀምጥ</button>
+   <p id="saved"></p>
+  </div>
+  <button class="main-btn" onclick="location.reload()">ውጣ</button>
+ </section>
+
+ <section id="invest" hidden>
+  <h2>የኢንቨስትመንት ምርጫ</h2>
+  <p>የሚፈልጉትን መጠን ይምረጡ።</p>
+  <div id="plans"></div>
+  <button class="main-btn" onclick="confirmPlan()">ምርጫዬን አረጋግጥ</button>
+  <p id="msg" role="status"></p>
+ </section>
+
+ <section id="about" hidden>
+  <h2>ስለ እኛ</h2>
+  <div class="card"><p>ናቲ ኢንቨስትመንት። ማንኛውም ኢንቨስትመንት ኪሳራ ሊኖረው ይችላል፤ ትርፍ ዋስትና የለውም።</p></div>
+ </section>
+</main>
+
+<nav id="nav" hidden>
+ <button data-p="profile">👤<br>የግል መረጃ</button>
+ <button data-p="invest">💰<br>ኢንቨስት</button>
+ <button data-p="about">ℹ️<br>ስለ እኛ</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+let chosen=null;
+[['ጀማሪ',200],['መካከለኛ',500],['ከፍተኛ',1000],['ፕሪሚየም',5000]].forEach(([name,amt])=>{
+ const b=document.createElement('button');
+ b.className='card plan';b.setAttribute('aria-pressed','false');
+ b.innerHTML=`<span>${name}</span><strong>${amt} ብር</strong>`;
+ b.onclick=()=>{
+  document.querySelectorAll('.plan').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');chosen=amt;$('msg').textContent='';
+ };
+ $('plans').appendChild(b);
+});
+function show(p){
+ ['login','profile','invest','about'].forEach(s=>$(s).hidden=s!==p);
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+}
+function login(){
+ const v=$('ph').value.replace(/\s/g,'').replace(/^0/,'');
+ if(!/^[79]\d{8}$/.test(v)){$('err').textContent='በ9 ወይም በ7 የሚጀምር 9 አሃዝ ያስገቡ።';return}
+ $('myPhone').textContent='+251 '+v;$('nav').hidden=false;show('invest');
+}
+function save(){$('saved').textContent='ተቀምጧል (ገጹ እስኪዘጋ ድረስ ብቻ)።'}
+function confirmPlan(){
+ $('msg').textContent=chosen?`${chosen} ብር መርጠዋል። ይህ ሙከራ ስለሆነ ክፍያ አይፈጸምም።`:'መጀመሪያ አንድ መጠን ይምረጡ።';
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
+</script>
+</body>
+</html>
